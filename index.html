@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Архиватор ZIP RAR 7z — распаковщик для Android</title>
+<meta name="description" content="Открывает и распаковывает ZIP, RAR и 7z на Android, создаёт свои архивы с паролем. На русском, работает без интернета.">
+<link rel="icon" href="img/icon-512.png">
+<style>
+@font-face { font-family:Manrope; src:url(fonts/manrope_regular.ttf); font-weight:400; font-display:swap; }
+@font-face { font-family:Manrope; src:url(fonts/manrope_bold.ttf); font-weight:700; font-display:swap; }
+:root { color-scheme:light dark; --bg:#fff; --fg:#111; --mute:#5f5f5f; --rule:#e7e7e7; --accent:#1f4fff; --on-accent:#fff; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0f0f10; --fg:#f2f2f2; --mute:#a8a8a8; --rule:#2c2c2f; --accent:#8ea6ff; --on-accent:#0f0f10; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 Manrope, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width:1000px; margin:0 auto; padding:0 20px; }
+a { color:var(--accent); }
+.hero { display:grid; grid-template-columns:1fr 300px; gap:64px; align-items:center; padding-top:64px; padding-bottom:72px; }
+.icon { width:72px; height:72px; border-radius:18px; display:block; }
+h1 { font-size:clamp(36px, 6vw, 56px); line-height:1.08; letter-spacing:-0.035em; margin:24px 0 16px; text-wrap:balance; }
+.lead { font-size:19px; color:var(--mute); margin:0 0 28px; max-width:32em; }
+.btn { display:inline-block; background:var(--accent); color:var(--on-accent); font-weight:700; text-decoration:none; padding:14px 28px; border-radius:999px; }
+.btn:hover { opacity:.9; }
+a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:4px; }
+.btn:focus-visible { border-radius:999px; }
+.req { font-size:15px; color:var(--mute); margin:14px 0 0; }
+.phone { width:100%; height:auto; display:block; border:8px solid #0f0f10; border-radius:36px; }
+@media (prefers-color-scheme: dark) { .phone { border-color:#2c2c2f; } }
+section.wrap { padding-bottom:64px; }
+h2 { font-size:28px; line-height:1.2; letter-spacing:-0.02em; margin:0 0 16px; }
+.note { color:var(--mute); margin:0 0 20px; max-width:40em; }
+dl { margin:0; border-top:1px solid var(--fg); }
+dl div { display:grid; grid-template-columns:260px 1fr; gap:4px 32px; padding:18px 0; border-bottom:1px solid var(--rule); }
+dt { font-weight:700; }
+dd { margin:0; max-width:40em; }
+.text p { margin:0 0 12px; max-width:42em; }
+footer { border-top:1px solid var(--rule); padding:28px 0 48px; color:var(--mute); font-size:15px; }
+footer .wrap { display:flex; flex-wrap:wrap; gap:8px 28px; }
+@media (max-width:760px) {
+  .hero { grid-template-columns:1fr; gap:48px; padding-top:40px; }
+  .phone { max-width:280px; margin:0 auto; }
+  dl div { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+<div class="wrap hero">
+  <div>
+    <img class="icon" src="img/icon-512.png" alt="" width="72" height="72">
+    <h1>Архиватор ZIP RAR 7z</h1>
+    <p class="lead">Открывает архивы, которые вам присылают в мессенджерах и по почте, и создаёт свои, с паролем или без. На русском, работает без интернета.</p>
+    <a class="btn" href="https://www.rustore.ru/catalog/app/app.sunduk.archiver">Скачать в RuStore</a>
+    <p class="req">Бесплатно, Android 8.0 и новее</p>
+  </div>
+  <div>
+    <img class="phone" src="img/screen-light.png" alt="Экран приложения Архиватор" width="1080" height="2400">
+  </div>
+</div>
+
+<section class="wrap">
+  <h2>Что умеет</h2>
+  <dl>
+    <div><dt>Открывает все основные форматы</dt><dd>ZIP, RAR (включая RAR5), 7z, TAR, GZ, BZ2 и XZ. Содержимое видно как обычные папки: можно посмотреть картинку или текст и распаковать только нужные файлы.</dd></div>
+    <div><dt>Распаковывает куда удобно</dt><dd>В «Загрузки» или в любую выбранную папку, в том числе на SD-карту и USB-флешку.</dd></div>
+    <div><dt>Работает с паролями</dt><dd>ZIP, 7z и RAR5, включая архивы со скрытыми именами файлов. Пароли можно сохранить в зашифрованном хранилище на телефоне.</dd></div>
+    <div><dt>Исправляет «кракозябры»</dt><dd>Восстанавливает имена файлов из архивов, созданных в Windows, и показывает, как они будут выглядеть.</dd></div>
+    <div><dt>Понимает многотомные архивы</dt><dd>.part1.rar, .r00, .7z.001, .z01. Если части не хватает, точно её называет.</dd></div>
+    <div><dt>Создаёт архивы</dt><dd>ZIP и 7z с шифрованием AES-256, TAR.GZ и TAR.XZ. ZIP можно разбить на части для почты, мессенджеров или флешки.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap">
+  <h2>Продвинутые функции</h2>
+  <p class="note">Каждую можно бесплатно попробовать 3 раза. Потом просмотр короткого видео открывает функцию на 2 часа.</p>
+  <dl>
+    <div><dt>Просмотрщик Pro</dt><dd>Галерея с листанием, PDF, видео, аудио и комиксы CBZ и CBR прямо в архиве.</dd></div>
+    <div><dt>Пакетная распаковка</dt><dd>Несколько архивов за раз, каждый в свою папку.</dd></div>
+    <div><dt>Редактирование</dt><dd>Добавить, удалить и переименовать файлы в ZIP, 7z и TAR. Исходный архив не меняется, сохраняется копия.</dd></div>
+    <div><dt>Конвертация</dt><dd>RAR, 7z и ZIP в ZIP или 7z, смена или снятие пароля.</dd></div>
+    <div><dt>Проверка и ремонт</dt><dd>Контрольные суммы CRC32 и SHA-256, восстановление читаемых файлов из повреждённого ZIP.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap text">
+  <h2>Файлы остаются на телефоне</h2>
+  <p>Архивы, имена файлов и пароли никуда не отправляются. Приложение видит только те файлы, которые вы открыли или выбрали сами. Интернет нужен рекламе, статистике использования и окну оценки в версии из RuStore.</p>
+  <p>Приложение живёт за счёт рекламы. Полноэкранной рекламы нет ни перед операцией, ни во время неё, звук всегда выключен.</p>
+  <p><a href="privacy-policy.html">Политика конфиденциальности</a></p>
+</section>
+
+<section class="wrap text">
+  <h2>Что не умеет</h2>
+  <p>Создавать RAR: это запрещает лицензия формата. Для своих архивов используйте ZIP или 7z.</p>
+</section>
+</main>
+<footer><div class="wrap">
+  <span>Vexaro Apps</span>
+  <a href="mailto:dizainexpert@yandex.ru">dizainexpert@yandex.ru</a>
+  <a href="privacy-policy.html">Политика конфиденциальности</a>
+</div></footer>
+</body>
+</html>
